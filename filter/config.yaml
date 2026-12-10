@@ -1,0 +1,95 @@
+# Paths are relative to the checkout root. No API key belongs here.
+paths:
+  input: data/raw_data/raw_id
+  read_cache: data/raw_data/raw_id_readed
+  output: data/filtered_data
+  report: results/filter
+  scraper_config: scraper/config.yaml
+  prompt: filter/prompt.md
+  log: scraper/logs/filter.log
+min_words: 10
+deduplicate_text: true
+pii:
+  enabled: true
+  email: true
+  phone: true
+  number: true
+  handle: true
+  social: true
+  min_digits: 9
+  number_markers: ["số tk", "số tài khoản", "stk", "cccd", "cmnd", "số cmnd", "số cccd"]
+  social_markers: ["zalo", "inbox", "ib", "ig:", "tiktok @", "facebook:", "fb:"]
+lingua:
+  vi_min_conf: 0.10
+  en_token_conf: 0.55
+  min_en_tokens: 1
+  allow_undiacritized_without_en: true
+gold_size: 400
+gold_reject_ratio: 0.50
+seed: 403
+batch_size: 300
+voters: [gpt_6_2_sol, claude_5_5_sonnet, gemini_hydrogen]
+# Directory names and user-reported model identities.
+# Fixed voter models: web interfaces, all used on 2026-12-08. Do not change for this run.
+voter_models:
+  gpt_6_2_sol: "GPT 6.2 Sol (web, 2026-12-08)"
+  gemini_hydrogen: "Gemini Hydrogen (web, 2026-12-08)"
+  claude_5_5_sonnet: "Claude 5.5 Sonnet (web, 2026-12-08)"
+pii_vote_rule: any
+bootstrap_samples: 1000
+bootstrap_seed: 1403
+run_name: ViGoMix
+# ViGoMix lexical policy (2026-12-09), applied to stored votes by `filter lexical`.
+# Derived from the human gold labels; keep PIPELINE.md and prompt.md in step.
+lexical_policy:
+  # Conventional borrowings: treated as Vietnamese when used as ordinary Vietnamese.
+  borrowings: [ok, oke, video, videos, vid, tivi, tv, meme, memes, review, reviews,
+               vlog, vlogs, game, games, clip, clips, camera, mc, rap, rapper, rappers, hot, top]
+  # Always English when written exactly like this inside a mainly Vietnamese comment.
+  count_as_english: [AI]
+  # Spelled like Vietnamese syllables but English in a comment that uses diacritics.
+  english_if_diacritics: [hi, oh, bye, chat, go, my]
+  # Vietnamese chat abbreviations and interjections: not English evidence.
+  vietnamese_abbreviations: [ng, nh, vn, dc, vs, bs, tr, mn, mng, cx, trc, ae, sp, bt, vl, vcl,
+                             kh, khg, vd, ngta, tq, cj, lm, km, nc, kg, cty, th, ch, ntn, nma,
+                             nhma, bn, mk, mik, ms, ck, vk, cv, hlv, nx, hn, hcm, sg, tp, nv, tt,
+                             tk, bh, vc, ct, sv, tg, thg, bth, hs, ns, kk, kkk, kkkk, hihi, huhu,
+                             haha, hehe, ah, ak, ik, uk, nhg, trg, chs, chx, cc, vv, mxh, pv, sd,
+                             dt, nt, gd, cg, sx, ph, nch, bik, thik]
+  # Frequent names: a name is never English evidence.
+  names: [youtube, ytb, tiktok, facebook, fb, google, shopee, iphone, honda, yamaha, vinfast,
+          vespa, chatgpt, gpt, gemini, claude, vietnam, saigon, hongkong, china, marvel]
+  # Skip the AI rule when this many all-caps words with Vietnamese diacritics appear
+  # (shouted Vietnamese, where AI is the word "ai").
+  shouting_words: 3
+# Held-out test gold set (2026-12-09), sampled by pipeline outcome after voting.
+# Never used to change the guideline or lexical_policy.
+test_gold:
+  folder: 2_gold_test
+  seed: 4031
+  sizes:
+    final: 300            # in the final corpus: estimates corpus precision
+    vote_negative: 200    # passed lingua, ensemble 0: code-mixed comments the vote missed
+    lingua_reject: 100    # rejected by lingua: code-mixed comments lingua missed
+# CMI / SPF (corpus_metrics/code_mixing_metrics.py). Changing any value here changes the published numbers.
+code_mixing_metrics:
+  corpus: id_readed/ViGoMix.csv     # under paths.output; columns id,text
+  annotation_folder: 5_token_gold   # human token-language gold for validation
+  segmenter: vncorenlp              # main word segmenter + NER; underthesea is the robustness check
+  vncorenlp:                        # rebuilt by: bash corpus_metrics/vncorenlp/setup.sh
+    dir: tools/VnCoreNLP
+    build_dir: tools/vncorenlp_build
+    repository: https://github.com/vncorenlp/VnCoreNLP.git
+    commit: 62bbc58fe5d113c898eae112656be97dcf50b3a0   # jar + models also pinned in corpus_metrics/vncorenlp/SHA256SUMS
+    java_distribution: temurin-21.0.13+9.0.LTS
+    java_version: 21.0.13
+    heap: 2g
+  sample_size: 100                  # comments in the token gold
+  seed: 4032
+  en_min_zipf: 2.0                  # an ASCII non-Vietnamese word is English if wordfreq Zipf >= this
+  ambiguous_en_zipf: 4.5            # Vietnamese-spelled words this common in English are context-resolved
+  entity_en_zipf: 4.5               # capitalized common English words (Thanks) are not names
+  pinned_packages:                  # must equal the installed versions, or the run stops
+    underthesea: 9.5.0
+    underthesea_core: 3.3.2
+    wordfreq: 3.1.1

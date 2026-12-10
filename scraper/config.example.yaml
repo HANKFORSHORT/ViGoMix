@@ -1,0 +1,19 @@
+# Optional broad Vietnamese-led preset: scraper/config_broad_vi.yaml
+# Add your research sources here. Channel entries can be a YouTube channel URL
+# or an @handle; playlist entries should be playlist URLs.
+keywords: []
+channels: []
+playlists: []
+videos: []  # Optional direct video URLs or 11-character IDs.
+
+# null means no limit. Keyword search may still be limited by YouTube.
+search_results_per_keyword: null
+max_videos: null                 # New videos per run; completed videos do not count.
+max_comments_per_video: null     # null collects every accessible comment.
+include_replies: true
+
+# Requests are intentionally paced. Increase these if YouTube starts throttling.
+delay_seconds: 1.0
+retries: 3
+backoff_seconds: 2.0
+api_batch_size: 50              # Reader only; limited to keep URLs manageable.

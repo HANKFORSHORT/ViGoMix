@@ -1,0 +1,568 @@
+{
+  "funnel": [
+    {
+      "stage": "input_ids",
+      "n": 70879,
+      "percent_input": 100.0
+    },
+    {
+      "stage": "after_unavailable",
+      "n": 70685,
+      "percent_input": 99.73
+    },
+    {
+      "stage": "after_duplicate_text",
+      "n": 65704,
+      "percent_input": 92.7
+    },
+    {
+      "stage": "after_has_link",
+      "n": 65011,
+      "percent_input": 91.72
+    },
+    {
+      "stage": "after_emoji_or_symbol_only",
+      "n": 63730,
+      "percent_input": 89.91
+    },
+    {
+      "stage": "after_too_short",
+      "n": 35408,
+      "percent_input": 49.96
+    },
+    {
+      "stage": "after_pii",
+      "n": 32741,
+      "percent_input": 46.19
+    },
+    {
+      "stage": "after_lingua",
+      "n": 27660,
+      "percent_input": 39.02
+    },
+    {
+      "stage": "sent_to_llms",
+      "n": 27860,
+      "percent_input": 39.31
+    },
+    {
+      "stage": "fully_voted",
+      "n": 27860,
+      "percent_input": 39.31
+    },
+    {
+      "stage": "ensemble_positive",
+      "n": 11987,
+      "percent_input": 16.91
+    },
+    {
+      "stage": "after_llm_pii",
+      "n": 11576,
+      "percent_input": 16.33
+    },
+    {
+      "stage": "final",
+      "n": 11575,
+      "percent_input": 16.33
+    }
+  ],
+  "stage1_reasons": {
+    "unavailable": 194,
+    "duplicate_text": 4981,
+    "has_link": 693,
+    "emoji_or_symbol_only": 1281,
+    "too_short": 28322,
+    "pii": 2667
+  },
+  "lingua_reasons": {
+    "not_vietnamese": 357,
+    "no_english_evidence": 4724
+  },
+  "regex_pii_types_detected": {
+    "email": 15,
+    "phone": 39,
+    "number": 39,
+    "handle": 3978,
+    "social": 122
+  },
+  "regex_pii_dropped_by_type": {
+    "email": 8,
+    "phone": 25,
+    "number": 11,
+    "handle": 2606,
+    "social": 45
+  },
+  "word_count": {
+    "n": 70685,
+    "min": 0,
+    "q1": 6.0,
+    "median": 11.0,
+    "q3": 22.0,
+    "max": 1473,
+    "percent_le_5": 24.75,
+    "percent_le_10": 48.42,
+    "percent_le_15": 63.57
+  },
+  "voter_models": {
+    "gpt_6_2_sol": "GPT 6.2 Sol (web, 2026-12-08)",
+    "claude_5_5_sonnet": "Claude 5.5 Sonnet (web, 2026-12-08)",
+    "gemini_hydrogen": "Gemini Hydrogen (web, 2026-12-08)"
+  },
+  "voter_behavior": {
+    "positive_percent": {
+      "gpt_6_2_sol": 47.02,
+      "claude_5_5_sonnet": 36.66,
+      "gemini_hydrogen": 41.99
+    },
+    "pairwise": {
+      "gpt_6_2_sol_claude_5_5_sonnet": {
+        "n": 27860,
+        "percent_agreement": 88.06,
+        "cohen_kappa": 0.7573
+      },
+      "gpt_6_2_sol_gemini_hydrogen": {
+        "n": 27860,
+        "percent_agreement": 84.52,
+        "cohen_kappa": 0.6874
+      },
+      "claude_5_5_sonnet_gemini_hydrogen": {
+        "n": 27860,
+        "percent_agreement": 82.66,
+        "cohen_kappa": 0.6376
+      }
+    },
+    "fleiss_kappa": 0.6935,
+    "unanimous": 21624,
+    "split": 6236,
+    "partial_agree": 0,
+    "unresolved": 0
+  },
+  "pii_vote_rule": "any",
+  "llm_pii": {
+    "dropped": 1072,
+    "positive_lingua_candidate_drops": 411,
+    "by_voter": {
+      "claude_5_5_sonnet": 367,
+      "gpt_6_2_sol": 731,
+      "gemini_hydrogen": 374
+    },
+    "flagged_by_1": 742,
+    "flagged_by_2": 260,
+    "flagged_by_3": 70
+  },
+  "vote_validation": {
+    "issues": {},
+    "missing_by_voter": {
+      "gpt_6_2_sol": 0,
+      "claude_5_5_sonnet": 0,
+      "gemini_hydrogen": 0
+    }
+  },
+  "gold": {
+    "size": 400,
+    "evaluated_n": 400,
+    "sampled_pass": 200,
+    "sampled_reject": 200,
+    "configured_reject_ratio": 0.5,
+    "annotator_percent_agreement": 89.75,
+    "annotator_cohen_kappa": 0.6824,
+    "adjudicated": 41,
+    "metrics_unweighted": {
+      "lingua pre-filter alone": {
+        "n": 400,
+        "TP": 71,
+        "FP": 129,
+        "FN": 0,
+        "TN": 200,
+        "Accuracy": 67.75,
+        "Precision": 35.5,
+        "Recall": 100.0,
+        "F1": 52.4,
+        "F1_CI_95": [
+          45.19,
+          59.56
+        ]
+      },
+      "gpt_6_2_sol alone": {
+        "n": 400,
+        "TP": 71,
+        "FP": 18,
+        "FN": 0,
+        "TN": 311,
+        "Accuracy": 95.5,
+        "Precision": 79.78,
+        "Recall": 100.0,
+        "F1": 88.75,
+        "F1_CI_95": [
+          82.93,
+          93.71
+        ]
+      },
+      "claude_5_5_sonnet alone": {
+        "n": 400,
+        "TP": 63,
+        "FP": 10,
+        "FN": 8,
+        "TN": 319,
+        "Accuracy": 95.5,
+        "Precision": 86.3,
+        "Recall": 88.73,
+        "F1": 87.5,
+        "F1_CI_95": [
+          80.85,
+          92.99
+        ]
+      },
+      "gemini_hydrogen alone": {
+        "n": 400,
+        "TP": 59,
+        "FP": 20,
+        "FN": 12,
+        "TN": 309,
+        "Accuracy": 92.0,
+        "Precision": 74.68,
+        "Recall": 83.1,
+        "F1": 78.67,
+        "F1_CI_95": [
+          70.27,
+          85.71
+        ]
+      },
+      "Ensemble (majority)": {
+        "n": 400,
+        "TP": 69,
+        "FP": 14,
+        "FN": 2,
+        "TN": 315,
+        "Accuracy": 96.0,
+        "Precision": 83.13,
+        "Recall": 97.18,
+        "F1": 89.61,
+        "F1_CI_95": [
+          83.72,
+          94.48
+        ]
+      },
+      "Full pipeline (lingua → ensemble)": {
+        "n": 400,
+        "TP": 69,
+        "FP": 13,
+        "FN": 2,
+        "TN": 316,
+        "Accuracy": 96.25,
+        "Precision": 84.15,
+        "Recall": 97.18,
+        "F1": 90.2,
+        "F1_CI_95": [
+          84.8,
+          94.87
+        ]
+      }
+    },
+    "per_stratum_metrics_unweighted": {
+      "pass": {
+        "lingua pre-filter alone": {
+          "n": 200,
+          "TP": 71,
+          "FP": 129,
+          "FN": 0,
+          "TN": 0,
+          "Accuracy": 35.5,
+          "Precision": 35.5,
+          "Recall": 100.0,
+          "F1": 52.4
+        },
+        "gpt_6_2_sol alone": {
+          "n": 200,
+          "TP": 71,
+          "FP": 13,
+          "FN": 0,
+          "TN": 116,
+          "Accuracy": 93.5,
+          "Precision": 84.52,
+          "Recall": 100.0,
+          "F1": 91.61
+        },
+        "claude_5_5_sonnet alone": {
+          "n": 200,
+          "TP": 63,
+          "FP": 9,
+          "FN": 8,
+          "TN": 120,
+          "Accuracy": 91.5,
+          "Precision": 87.5,
+          "Recall": 88.73,
+          "F1": 88.11
+        },
+        "gemini_hydrogen alone": {
+          "n": 200,
+          "TP": 59,
+          "FP": 18,
+          "FN": 12,
+          "TN": 111,
+          "Accuracy": 85.0,
+          "Precision": 76.62,
+          "Recall": 83.1,
+          "F1": 79.73
+        },
+        "Ensemble (majority)": {
+          "n": 200,
+          "TP": 69,
+          "FP": 13,
+          "FN": 2,
+          "TN": 116,
+          "Accuracy": 92.5,
+          "Precision": 84.15,
+          "Recall": 97.18,
+          "F1": 90.2
+        },
+        "Full pipeline (lingua → ensemble)": {
+          "n": 200,
+          "TP": 69,
+          "FP": 13,
+          "FN": 2,
+          "TN": 116,
+          "Accuracy": 92.5,
+          "Precision": 84.15,
+          "Recall": 97.18,
+          "F1": 90.2
+        }
+      },
+      "reject": {
+        "lingua pre-filter alone": {
+          "n": 200,
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 200,
+          "Accuracy": 100.0,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        },
+        "gpt_6_2_sol alone": {
+          "n": 200,
+          "TP": 0,
+          "FP": 5,
+          "FN": 0,
+          "TN": 195,
+          "Accuracy": 97.5,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        },
+        "claude_5_5_sonnet alone": {
+          "n": 200,
+          "TP": 0,
+          "FP": 1,
+          "FN": 0,
+          "TN": 199,
+          "Accuracy": 99.5,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        },
+        "gemini_hydrogen alone": {
+          "n": 200,
+          "TP": 0,
+          "FP": 2,
+          "FN": 0,
+          "TN": 198,
+          "Accuracy": 99.0,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        },
+        "Ensemble (majority)": {
+          "n": 200,
+          "TP": 0,
+          "FP": 1,
+          "FN": 0,
+          "TN": 199,
+          "Accuracy": 99.5,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        },
+        "Full pipeline (lingua → ensemble)": {
+          "n": 200,
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 200,
+          "Accuracy": 100.0,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "F1": 0.0
+        }
+      }
+    },
+    "ensemble_errors": {
+      "FP": 14,
+      "FN": 2,
+      "no_diacritic": 0
+    },
+    "recheck": {
+      "items": 65,
+      "status": "done",
+      "changed": 6,
+      "to_0": 3,
+      "to_1": 3,
+      "percent_agreement": 96.92,
+      "cohen_kappa": 0.9373,
+      "adjudicated": 2
+    }
+  },
+  "test_gold": {
+    "status": "done",
+    "size": 600,
+    "per_stratum": {
+      "final": {
+        "sampled": 300,
+        "population": 11497,
+        "positives": 253
+      },
+      "vote_negative": {
+        "sampled": 200,
+        "population": 14911,
+        "positives": 15
+      },
+      "lingua_reject": {
+        "sampled": 100,
+        "population": 4881,
+        "positives": 1
+      }
+    },
+    "annotator_percent_agreement": 96.17,
+    "annotator_cohen_kappa": 0.9226,
+    "adjudicated": 23,
+    "metrics_weighted": {
+      "Full pipeline (corpus membership)": {
+        "precision": 84.33,
+        "recall": 89.26,
+        "f1": 86.72,
+        "ci_95": {
+          "precision": [
+            80.0,
+            88.33
+          ],
+          "recall": [
+            84.59,
+            93.62
+          ],
+          "f1": [
+            83.35,
+            89.71
+          ]
+        },
+        "population": 31289
+      },
+      "gpt_6_2_sol alone (voted population)": {
+        "precision": 80.29,
+        "recall": 95.84,
+        "f1": 87.38,
+        "ci_95": {
+          "precision": [
+            75.64,
+            85.06
+          ],
+          "recall": [
+            92.83,
+            98.6
+          ],
+          "f1": [
+            84.3,
+            90.38
+          ]
+        },
+        "population": 26408
+      },
+      "claude_5_5_sonnet alone (voted population)": {
+        "precision": 87.64,
+        "recall": 80.44,
+        "f1": 83.89,
+        "ci_95": {
+          "precision": [
+            83.65,
+            91.63
+          ],
+          "recall": [
+            75.32,
+            85.73
+          ],
+          "f1": [
+            80.25,
+            87.5
+          ]
+        },
+        "population": 26408
+      },
+      "gemini_hydrogen alone (voted population)": {
+        "precision": 76.27,
+        "recall": 82.16,
+        "f1": 79.11,
+        "ci_95": {
+          "precision": [
+            71.13,
+            81.55
+          ],
+          "recall": [
+            76.97,
+            86.88
+          ],
+          "f1": [
+            74.95,
+            82.61
+          ]
+        },
+        "population": 26408
+      },
+      "Ensemble (voted population)": {
+        "precision": 84.33,
+        "recall": 89.66,
+        "f1": 86.91,
+        "ci_95": {
+          "precision": [
+            80.0,
+            88.33
+          ],
+          "recall": [
+            85.02,
+            94.18
+          ],
+          "f1": [
+            83.68,
+            89.85
+          ]
+        },
+        "population": 26408
+      }
+    }
+  },
+  "post_vote_adjustments": {
+    "lexical_policy_adjustments.csv": {
+      "items": 1586,
+      "labels_changed": 3545,
+      "to_0": 3016,
+      "to_1": 529,
+      "gold_items": 19,
+      "by_voter": {
+        "gpt_6_2_sol": 1212,
+        "claude_5_5_sonnet": 989,
+        "gemini_hydrogen": 1344
+      }
+    },
+    "lyrics_policy_adjustments.csv": {
+      "items": 14,
+      "labels_changed": 36,
+      "to_0": 36,
+      "to_1": 0,
+      "gold_items": 0,
+      "by_voter": {
+        "gpt_6_2_sol": 13,
+        "gemini_hydrogen": 12,
+        "claude_5_5_sonnet": 11
+      }
+    }
+  }
+}

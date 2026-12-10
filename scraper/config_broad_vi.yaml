@@ -1,0 +1,238 @@
+# Optional Vietnamese-led discovery preset: 21 subjects x 10 terms = 210 queries.
+# This biases video discovery; it does not verify video or comment language.
+# Queries rotate through subjects so a capped run covers many subjects early.
+# Run: python -m scraper collect --config scraper/config_broad_vi.yaml
+keywords:
+  # Sweep 1: one query from each subject
+  - "tin tức Việt Nam"  # news_society
+  - "học sinh sinh viên"  # education
+  - "việc làm Việt Nam"  # careers_business
+  - "quản lý chi tiêu"  # personal_finance
+  - "công nghệ Việt Nam"  # technology_ai
+  - "game Việt Nam"  # gaming_esports
+  - "nhạc Việt mới"  # music
+  - "phim Việt Nam"  # film_tv
+  - "ẩm thực Việt Nam"  # food
+  - "du lịch Việt Nam"  # travel
+  - "bóng đá Việt Nam"  # sports
+  - "sức khỏe Việt Nam"  # health
+  - "làm đẹp Việt Nam"  # beauty_fashion
+  - "tình yêu giới trẻ"  # relationships_family
+  - "đời sống hàng ngày Việt Nam"  # home_lifestyle
+  - "xe máy Việt Nam"  # vehicles_transport
+  - "khoa học phổ thông"  # science_environment
+  - "lịch sử Việt Nam"  # history_culture
+  - "nông nghiệp Việt Nam"  # agriculture_pets
+  - "Phật giáo Việt Nam"  # religion_spirituality
+  - "meme Việt Nam"  # internet_culture
+  # Sweep 2: one query from each subject
+  - "thời sự hôm nay"  # news_society
+  - "ôn thi tốt nghiệp THPT"  # education
+  - "phỏng vấn xin việc"  # careers_business
+  - "tiết kiệm tiền"  # personal_finance
+  - "trí tuệ nhân tạo Việt Nam"  # technology_ai
+  - "Liên Quân Mobile Việt Nam"  # gaming_esports
+  - "V-pop"  # music
+  - "review phim Việt"  # film_tv
+  - "món ăn đường phố"  # food
+  - "vlog du lịch Việt"  # travel
+  - "đội tuyển Việt Nam"  # sports
+  - "dinh dưỡng hằng ngày"  # health
+  - "skincare Việt Nam"  # beauty_fashion
+  - "chuyện gia đình Việt Nam"  # relationships_family
+  - "vlog một ngày"  # home_lifestyle
+  - "review xe máy"  # vehicles_transport
+  - "vũ trụ bằng tiếng Việt"  # science_environment
+  - "văn hóa Việt Nam"  # history_culture
+  - "trồng rau tại nhà"  # agriculture_pets
+  - "Công giáo Việt Nam"  # religion_spirituality
+  - "trend TikTok Việt Nam"  # internet_culture
+  # Sweep 3: one query from each subject
+  - "đời sống xã hội"  # news_society
+  - "tuyển sinh đại học"  # education
+  - "nghề nghiệp tương lai"  # careers_business
+  - "đầu tư cá nhân"  # personal_finance
+  - "AI cho sinh viên"  # technology_ai
+  - "Liên Minh Huyền Thoại Việt Nam"  # gaming_esports
+  - "nhạc indie Việt"  # music
+  - "phim truyền hình Việt"  # film_tv
+  - "review quán ăn"  # food
+  - "du lịch Đà Lạt"  # travel
+  - "V-League Việt Nam"  # sports
+  - "sức khỏe tinh thần"  # health
+  - "makeup Việt Nam"  # beauty_fashion
+  - "nuôi dạy con"  # relationships_family
+  - "dọn dẹp nhà cửa"  # home_lifestyle
+  - "ô tô Việt Nam"  # vehicles_transport
+  - "biến đổi khí hậu Việt Nam"  # science_environment
+  - "phong tục Việt Nam"  # history_culture
+  - "nuôi cá cảnh"  # agriculture_pets
+  - "tín ngưỡng dân gian"  # religion_spirituality
+  - "drama mạng xã hội"  # internet_culture
+  # Sweep 4: one query from each subject
+  - "chính sách mới Việt Nam"  # news_society
+  - "học tiếng Anh"  # education
+  - "đi làm văn phòng"  # careers_business
+  - "chứng khoán Việt Nam"  # personal_finance
+  - "review điện thoại"  # technology_ai
+  - "Valorant Việt Nam"  # gaming_esports
+  - "rap Việt"  # music
+  - "phim chiếu rạp Việt"  # film_tv
+  - "nấu ăn tại nhà"  # food
+  - "du lịch Đà Nẵng"  # travel
+  - "bóng chuyền Việt Nam"  # sports
+  - "bác sĩ giải đáp"  # health
+  - "thời trang Việt Nam"  # beauty_fashion
+  - "tình bạn tuổi trẻ"  # relationships_family
+  - "trang trí phòng"  # home_lifestyle
+  - "review ô tô"  # vehicles_transport
+  - "môi trường Việt Nam"  # science_environment
+  - "văn học Việt Nam"  # history_culture
+  - "chăm sóc chó mèo"  # agriculture_pets
+  - "thiền định tiếng Việt"  # religion_spirituality
+  - "reaction mạng xã hội"  # internet_culture
+  # Sweep 5: one query from each subject
+  - "vấn đề xã hội Việt Nam"  # news_society
+  - "IELTS Việt Nam"  # education
+  - "freelancer Việt Nam"  # careers_business
+  - "bất động sản Việt Nam"  # personal_finance
+  - "so sánh laptop"  # technology_ai
+  - "PUBG Mobile Việt Nam"  # gaming_esports
+  - "bolero Việt Nam"  # music
+  - "reaction phim Việt"  # film_tv
+  - "món ngon Sài Gòn"  # food
+  - "du lịch Phú Quốc"  # travel
+  - "cầu lông Việt Nam"  # sports
+  - "chăm sóc da mụn"  # health
+  - "outfit đi học"  # beauty_fashion
+  - "crush và hẹn hò"  # relationships_family
+  - "thiết kế nội thất Việt Nam"  # home_lifestyle
+  - "xe điện Việt Nam"  # vehicles_transport
+  - "động vật hoang dã Việt Nam"  # science_environment
+  - "sách hay Việt Nam"  # history_culture
+  - "thú cưng Việt Nam"  # agriculture_pets
+  - "chùa Việt Nam"  # religion_spirituality
+  - "Gen Z Việt Nam"  # internet_culture
+  # Sweep 6: one query from each subject
+  - "giao thông Việt Nam"  # news_society
+  - "học lập trình Việt Nam"  # education
+  - "khởi nghiệp Việt Nam"  # careers_business
+  - "giá vàng Việt Nam"  # personal_finance
+  - "máy tính gaming"  # technology_ai
+  - "Minecraft Việt Nam"  # gaming_esports
+  - "cover nhạc Việt"  # music
+  - "drama truyền hình Việt"  # film_tv
+  - "món ngon Hà Nội"  # food
+  - "phượt Việt Nam"  # travel
+  - "chạy bộ Việt Nam"  # sports
+  - "giấc ngủ và sức khỏe"  # health
+  - "outfit đi làm"  # beauty_fashion
+  - "cưới hỏi Việt Nam"  # relationships_family
+  - "sống tối giản"  # home_lifestyle
+  - "giao thông đô thị"  # vehicles_transport
+  - "công nghệ xanh"  # science_environment
+  - "bảo tàng Việt Nam"  # history_culture
+  - "làm vườn"  # agriculture_pets
+  - "nhà thờ Việt Nam"  # religion_spirituality
+  - "podcast Việt Nam"  # internet_culture
+  # Sweep 7: one query from each subject
+  - "đời sống công nhân"  # news_society
+  - "du học sinh Việt Nam"  # education
+  - "marketing Việt Nam"  # careers_business
+  - "ngân hàng số"  # personal_finance
+  - "phần mềm hữu ích"  # technology_ai
+  - "Roblox Việt Nam"  # gaming_esports
+  - "reaction MV Việt"  # music
+  - "hoạt hình tiếng Việt"  # film_tv
+  - "ăn vặt Việt Nam"  # food
+  - "review khách sạn Việt Nam"  # travel
+  - "gym Việt Nam"  # sports
+  - "giảm cân lành mạnh"  # health
+  - "review mỹ phẩm Việt Nam"  # beauty_fashion
+  - "hôn nhân hiện đại"  # relationships_family
+  - "review đồ gia dụng"  # home_lifestyle
+  - "độ xe Việt Nam"  # vehicles_transport
+  - "năng lượng tái tạo Việt Nam"  # science_environment
+  - "di sản Việt Nam"  # history_culture
+  - "nông sản Việt Nam"  # agriculture_pets
+  - "phong thủy nhà ở"  # religion_spirituality
+  - "K-pop Việt Nam"  # internet_culture
+  # Sweep 8: one query from each subject
+  - "phỏng vấn đường phố Việt Nam"  # news_society
+  - "nghiên cứu khoa học sinh viên"  # education
+  - "kinh doanh online"  # careers_business
+  - "bảo hiểm cá nhân"  # personal_finance
+  - "an ninh mạng"  # technology_ai
+  - "streamer Việt Nam"  # gaming_esports
+  - "concert Việt Nam"  # music
+  - "review anime Việt Nam"  # film_tv
+  - "cà phê Việt Nam"  # food
+  - "người Việt du lịch nước ngoài"  # travel
+  - "bóng rổ Việt Nam"  # sports
+  - "tập thể dục tại nhà"  # health
+  - "chăm sóc tóc"  # beauty_fashion
+  - "tâm sự tuổi trẻ"  # relationships_family
+  - "thú vui cuối tuần"  # home_lifestyle
+  - "bảo dưỡng xe"  # vehicles_transport
+  - "giải thích khoa học"  # science_environment
+  - "lễ hội Việt Nam"  # history_culture
+  - "chăn nuôi Việt Nam"  # agriculture_pets
+  - "lễ Tết Việt Nam"  # religion_spirituality
+  - "fandom Việt Nam"  # internet_culture
+  # Sweep 9: one query from each subject
+  - "câu chuyện cộng đồng"  # news_society
+  - "kỹ năng học tập"  # education
+  - "văn hóa công sở"  # careers_business
+  - "tài chính cho sinh viên"  # personal_finance
+  - "ứng dụng mới"  # technology_ai
+  - "esports Việt Nam"  # gaming_esports
+  - "âm nhạc underground Việt"  # music
+  - "K-drama Việt Nam"  # film_tv
+  - "mukbang Việt Nam"  # food
+  - "cắm trại Việt Nam"  # travel
+  - "võ thuật Việt Nam"  # sports
+  - "phòng bệnh thường gặp"  # health
+  - "nail art Việt Nam"  # beauty_fashion
+  - "chuyện Gen Z Việt Nam"  # relationships_family
+  - "sống ở thành phố Việt Nam"  # home_lifestyle
+  - "đi xe buýt Việt Nam"  # vehicles_transport
+  - "thiên văn học Việt Nam"  # science_environment
+  - "nghệ thuật Việt Nam"  # history_culture
+  - "review đồ cho thú cưng"  # agriculture_pets
+  - "tâm linh Việt Nam"  # religion_spirituality
+  - "content creator Việt Nam"  # internet_culture
+  # Sweep 10: one query from each subject
+  - "tin địa phương Việt Nam"  # news_society
+  - "chuyện học online"  # education
+  - "review nghề nghiệp"  # careers_business
+  - "mua nhà Việt Nam"  # personal_finance
+  - "ChatGPT Việt Nam"  # technology_ai
+  - "review game Việt Nam"  # gaming_esports
+  - "chill cùng nhạc Việt"  # music
+  - "bàn luận phim Việt"  # film_tv
+  - "đồ ăn healthy Việt Nam"  # food
+  - "khám phá địa phương Việt Nam"  # travel
+  - "pickleball Việt Nam"  # sports
+  - "y học thường thức"  # health
+  - "style giới trẻ Việt Nam"  # beauty_fashion
+  - "độc thân vui vẻ"  # relationships_family
+  - "sống ở quê Việt Nam"  # home_lifestyle
+  - "tàu điện Việt Nam"  # vehicles_transport
+  - "khám phá thiên nhiên"  # science_environment
+  - "tiếng lóng giới trẻ"  # history_culture
+  - "cuộc sống nông thôn"  # agriculture_pets
+  - "nghi lễ truyền thống"  # religion_spirituality
+  - "viral Việt Nam"  # internet_culture
+channels: []
+playlists: []
+videos: []
+
+# Each run attempts up to 100 new videos; rerun to advance through this bank.
+search_results_per_keyword: 5
+max_videos: 100
+max_comments_per_video: 500
+include_replies: true
+delay_seconds: 1.0
+retries: 3
+backoff_seconds: 2.0
+api_batch_size: 50

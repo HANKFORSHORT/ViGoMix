@@ -1,0 +1,163 @@
+{
+  "final_corpus": {
+    "method": "word-level token LID: vncorenlp word segmentation + NER, wordfreq, lexical policy",
+    "statistics": {
+      "comments": 11575,
+      "cmi": {
+        "mean": 11.5087,
+        "sd": 9.071,
+        "median": 9.0909
+      },
+      "spf": {
+        "mean": 0.1693,
+        "sd": 0.1152,
+        "median": 0.1481
+      },
+      "tokens": {
+        "mean": 30.7801,
+        "sd": 35.8346,
+        "median": 21.0
+      },
+      "en_tokens": {
+        "mean": 2.7745,
+        "sd": 3.1366,
+        "median": 2.0
+      },
+      "switch_points": {
+        "mean": 3.8055,
+        "sd": 3.6212,
+        "median": 3.0
+      },
+      "en_share_pooled_percent": 9.29,
+      "cmi_distribution_percent": {
+        "0-5": 22.24,
+        "5-10": 31.64,
+        "10-20": 30.21,
+        "20-30": 10.5,
+        "30-51": 5.42
+      }
+    },
+    "provenance": {
+      "python": "3.14.10",
+      "packages": {
+        "underthesea": "9.5.0",
+        "underthesea_core": "3.3.2",
+        "wordfreq": "3.1.1"
+      },
+      "segmenter": {
+        "segmenter": "vncorenlp",
+        "version": "1.2",
+        "repository_commit": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+        "java": "21.0.13",
+        "wrapper_sha256": "86c9a29990c3186ea8b08bb2b752cbe1a9ddee8a56784f9de34644031c2d0589"
+      },
+      "models_sha256": {
+        "vncorenlp/VnCoreNLP-1.2.jar": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+        "vncorenlp/models/wordsegmenter/vi-vocab": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+        "vncorenlp/models/wordsegmenter/wordsegmenter.rdr": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06",
+        "vncorenlp/models/postagger/vi-tagger": "a95608a5982db89c11353b451154ec396eccc0ff1f5b22874935ecdf4e0ace01",
+        "vncorenlp/models/ner/vi-ner.xz": "f04c5e752d7f99a6313b758fc2607a2c3906e58b1d60a37eb0192aead73d61f7",
+        "vncorenlp/models/ner/vi-500brownclusters.xz": "d30f9cfdf0af193a69e185d1acda0306a9fbe1321f8a700f7c66557a90f92b8c",
+        "vncorenlp/models/ner/vi-pretrainedembeddings.xz": "00d3d034f1b23a8bfe5168195741fde845808c212e6dfcd4c94bead1665eb0fc",
+        "wordfreq/large_en.msgpack.gz": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+        "wordfreq/small_vi.msgpack.gz": "bde76e2846f38fc8f4ad5112493d524c0c7f5e5545072b4de773d0a83159f15f"
+      },
+      "config_sha256": "79e0121c197894811c1b42d3961889dda8be24f449a5ca76ee6aa95b84ee8ce7",
+      "inputs_sha256": {
+        "id_readed/ViGoMix.csv": "47a0546dd04e9b7e787892c932c8d31a4937e35a41f0baf829bcde6f2bf05fa0",
+        "1_prefilter/candidates.csv": "916afcfc685d359afe65d1207e357c358643763ea0c67977e397df2117b121c0",
+        "2_gold/annotator_A.csv": "e24ca43f1b59650983f4c5d2ddedc17a1ff774db4fa9ff4ace8c4411c6f7a014",
+        "3_batches/manifest.csv": "40114bf542a8d6e1365f20bf1b206af7168d41074c90f79462a374ebfc62060c"
+      },
+      "vocabulary_size": 1490,
+      "vocabulary_sha256": "f4e5f9c9432ada00ac75523a72114a47f3f1ff90e98458733ad551426b7ddc21",
+      "output_sha256": {
+        "cmi_spf_per_comment.csv": "58a56f07e86c20c4d14e9894f3cabad0be8a23170f07091b29679a7ef196a868"
+      }
+    }
+  },
+  "robustness_underthesea": {
+    "method": "word-level token LID: underthesea word segmentation + NER, wordfreq, lexical policy",
+    "statistics": {
+      "comments": 11575,
+      "cmi": {
+        "mean": 11.1753,
+        "sd": 8.9932,
+        "median": 9.0909
+      },
+      "spf": {
+        "mean": 0.1648,
+        "sd": 0.1156,
+        "median": 0.1429
+      },
+      "tokens": {
+        "mean": 30.3735,
+        "sd": 35.3809,
+        "median": 20.0
+      },
+      "en_tokens": {
+        "mean": 2.5868,
+        "sd": 2.925,
+        "median": 2.0
+      },
+      "switch_points": {
+        "mean": 3.538,
+        "sd": 3.257,
+        "median": 2.0
+      },
+      "en_share_pooled_percent": 8.9,
+      "cmi_distribution_percent": {
+        "0-5": 23.9,
+        "5-10": 31.11,
+        "10-20": 29.75,
+        "20-30": 10.13,
+        "30-51": 5.11
+      }
+    },
+    "provenance": {
+      "python": "3.14.10",
+      "packages": {
+        "underthesea": "9.5.0",
+        "underthesea_core": "3.3.2",
+        "wordfreq": "3.1.1"
+      },
+      "segmenter": {
+        "segmenter": "underthesea",
+        "version": "9.5.0"
+      },
+      "models_sha256": {
+        "underthesea/ner/ner_crf_2017_10_12.bin": "62e7435bb3af0baa9ba0fc2a2436a016c51f34b315cc02da6e45b50fa3a41cee",
+        "underthesea/chunking/chunk_crf_2017_10_12.bin": "ca0a4839eeb743c2db0b1fc654be10f9b8c8067b794ce291493c445fbb8acbde",
+        "underthesea/pos_tag/models/pos_crf_vlsp2013_20230303/dictionary.bin": "56e4888920e456e5a96c5a0b263c952f6286eedb98228b41dbda99e692132bfa",
+        "underthesea/pos_tag/models/pos_crf_vlsp2013_20230303/features.bin": "00be4922c973cdf9738421e353ea1ac13f314105916c9e1b8e834bbb66412450",
+        "underthesea/pos_tag/models/pos_crf_vlsp2013_20230303/models.bin": "f79566ee0bfcf2584fb89ae656c62cc7d40ad6c272482cf51740b8635e50d930",
+        "underthesea/pos_tag/pos_crf_2017_10_11.bin": "5b1606d0c3688cda7cc1e19b3789e1b98412eb94fc507219dc3bd19ef7ac7493",
+        "underthesea/word_tokenize/models/ws_crf_vlsp2013_20230727/dictionary.bin": "ec8c62b3881c6682c18959988e1fe08800cc835777778845bded470ca02745d9",
+        "underthesea/word_tokenize/models/ws_crf_vlsp2013_20230727/features.bin": "cf93263c7c7973bf50122b0be76a394443ff61be00c1368713dee1b7d5b8a435",
+        "underthesea/word_tokenize/models/ws_crf_vlsp2013_20230727/models.bin": "c3a64c64349f1d73304f89babacaa8f8cd6078b1ec1a1b2c104e9e411ac1d2c3",
+        "wordfreq/large_en.msgpack.gz": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+        "wordfreq/small_vi.msgpack.gz": "bde76e2846f38fc8f4ad5112493d524c0c7f5e5545072b4de773d0a83159f15f"
+      },
+      "config_sha256": "79e0121c197894811c1b42d3961889dda8be24f449a5ca76ee6aa95b84ee8ce7",
+      "inputs_sha256": {
+        "id_readed/ViGoMix.csv": "47a0546dd04e9b7e787892c932c8d31a4937e35a41f0baf829bcde6f2bf05fa0",
+        "1_prefilter/candidates.csv": "916afcfc685d359afe65d1207e357c358643763ea0c67977e397df2117b121c0",
+        "2_gold/annotator_A.csv": "e24ca43f1b59650983f4c5d2ddedc17a1ff774db4fa9ff4ace8c4411c6f7a014",
+        "3_batches/manifest.csv": "40114bf542a8d6e1365f20bf1b206af7168d41074c90f79462a374ebfc62060c"
+      },
+      "vocabulary_size": 1490,
+      "vocabulary_sha256": "f4e5f9c9432ada00ac75523a72114a47f3f1ff90e98458733ad551426b7ddc21",
+      "output_sha256": {
+        "cmi_spf_per_comment_underthesea.csv": "fb1e45b7d65749a03dcc614a7e8ef94ac04ecf9f62870fc9ad147304d6bf1ee6"
+      }
+    },
+    "agreement_with_main": {
+      "comments": 11575,
+      "cmi_pearson": 0.9528,
+      "spf_pearson": 0.9311,
+      "cmi_mean_abs_diff": 1.1915,
+      "spf_mean_abs_diff": 0.0176,
+      "same_en_word_count_percent": 80.57
+    }
+  }
+}
