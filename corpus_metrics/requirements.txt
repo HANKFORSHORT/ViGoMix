@@ -1,0 +1,4 @@
+# Install alongside the scraper and filter requirements.
+underthesea==9.5.0
+underthesea_core==3.3.2
+wordfreq==3.1.1

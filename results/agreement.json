@@ -1,0 +1,23 @@
+{
+  "source": {
+    "file": "IE403_R11_Nhom07_ViGoMix.pdf",
+    "pages": [
+      10,
+      30
+    ]
+  },
+  "annotators_A_B": {
+    "comments": 12427,
+    "exact_match": 8082,
+    "exact_match_percent": 65.04,
+    "mean_jaccard": 0.804,
+    "krippendorff_alpha_jaccard": 0.786,
+    "macro_cohen_kappa": 0.857,
+    "labels_in_macro": 28
+  },
+  "final_labeling": {
+    "shared_label_kept_intersection": 11716,
+    "judged_by_third_person": 711,
+    "judged_by_third_person_percent": 5.7
+  }
+}

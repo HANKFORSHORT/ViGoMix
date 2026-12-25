@@ -1,0 +1,178 @@
+{
+  "source": {
+    "file": "IE403_R11_Nhom07_ViGoMix.pdf",
+    "pages": [
+      14,
+      16
+    ]
+  },
+  "f1_unit": "percent",
+  "official_test_n": 1277,
+  "all_comments_n": 12427,
+  "E_to_M": "Train on ViGoEmotions, predict ViGoMix",
+  "M_to_M": "Five-fold out-of-fold predictions on ViGoMix",
+  "models": {
+    "PhoBERT": {
+      "official_test": {
+        "macro_f1": 48.79,
+        "weighted_f1": 59.87
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 44.51,
+          "beta_per_10_cmi": -0.95,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 62.38,
+          "beta_per_10_cmi": 0.3,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "viBERT": {
+      "official_test": {
+        "macro_f1": 39.85,
+        "weighted_f1": 49.8
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 37.02,
+          "beta_per_10_cmi": -1.23,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 52.0,
+          "beta_per_10_cmi": 0.13,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "BARTpho": {
+      "official_test": {
+        "macro_f1": 42.83,
+        "weighted_f1": 53.22
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 35.53,
+          "beta_per_10_cmi": -1.26,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 51.48,
+          "beta_per_10_cmi": -0.23,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "ViT5": {
+      "official_test": {
+        "macro_f1": 46.13,
+        "weighted_f1": 57.4
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 42.63,
+          "beta_per_10_cmi": -0.76,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 58.13,
+          "beta_per_10_cmi": -0.47,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "BamiBERT": {
+      "official_test": {
+        "macro_f1": 47.13,
+        "weighted_f1": 57.68
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 43.78,
+          "beta_per_10_cmi": -1.39,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 59.6,
+          "beta_per_10_cmi": -0.01,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "ViSoBERT": {
+      "official_test": {
+        "macro_f1": 52.47,
+        "weighted_f1": 62.12
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 44.39,
+          "beta_per_10_cmi": -1.17,
+          "ci95_excludes_zero": true
+        },
+        "M_to_M": {
+          "example_f1": 61.41,
+          "beta_per_10_cmi": -0.43,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "mBERT": {
+      "official_test": {
+        "macro_f1": 41.67,
+        "weighted_f1": 51.88
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 37.2,
+          "beta_per_10_cmi": 0.02,
+          "ci95_excludes_zero": false
+        },
+        "M_to_M": {
+          "example_f1": 53.02,
+          "beta_per_10_cmi": 0.55,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "XLM-R": {
+      "official_test": {
+        "macro_f1": 46.32,
+        "weighted_f1": 57.34
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 43.49,
+          "beta_per_10_cmi": -0.43,
+          "ci95_excludes_zero": false
+        },
+        "M_to_M": {
+          "example_f1": 59.06,
+          "beta_per_10_cmi": 0.18,
+          "ci95_excludes_zero": false
+        }
+      }
+    },
+    "mmBERT": {
+      "official_test": {
+        "macro_f1": 52.63,
+        "weighted_f1": 62.82
+      },
+      "all_comments": {
+        "E_to_M": {
+          "example_f1": 44.24,
+          "beta_per_10_cmi": -0.62,
+          "ci95_excludes_zero": false
+        },
+        "M_to_M": {
+          "example_f1": 62.31,
+          "beta_per_10_cmi": 0.83,
+          "ci95_excludes_zero": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "training": {
+    "epochs": 12,
+    "lr": 5e-05,
+    "optimizer": "AdamW",
+    "warmup": "one_epoch",
+    "max_len": 200,
+    "head_dropout": 0.2,
+    "encoder_dropout": 0.1,
+    "clip_grad_norm": 1.0,
+    "threshold": 0.5,
+    "loss": "bce_with_logits_pos_weight",
+    "checkpoint": "best_val_macro_f1",
+    "word_segmentation": "pyvi",
+    "precision": "fp32",
+    "padding": "dynamic",
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "protocols": {
+    "test1": {},
+    "ext": {
+      "epochs": 16,
+      "early_stopping_patience": 3
+    }
+  },
+  "models": {
+    "visobert": {
+      "hf": "uitnlp/visobert",
+      "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb",
+      "use_fast": false,
+      "pooling": "pooler",
+      "batch_size": 32
+    },
+    "phobert": {
+      "hf": "vinai/phobert-base-v2",
+      "revision": "5fa53c5412ff8eaa68ac485d9ed891a35441e83d",
+      "use_fast": false,
+      "pooling": "pooler",
+      "batch_size": 32
+    },
+    "xlmr": {
+      "hf": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "use_fast": true,
+      "pooling": "pooler",
+      "batch_size": 32
+    },
+    "mbert": {
+      "hf": "google-bert/bert-base-multilingual-cased",
+      "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+      "use_fast": true,
+      "pooling": "pooler",
+      "batch_size": 32
+    },
+    "vibert": {
+      "hf": "FPTAI/vibert-base-cased",
+      "revision": "728a91287e4517d9312066a6aa048fadf4e41e91",
+      "use_fast": true,
+      "pooling": "pooler",
+      "batch_size": 32
+    },
+    "bartpho": {
+      "hf": "vinai/bartpho-syllable-base",
+      "revision": "83024e88c51296d684ef1eb07a0f7b713baf8e4b",
+      "use_fast": true,
+      "pooling": "first_token",
+      "batch_size": 32
+    },
+    "vit5": {
+      "hf": "VietAI/vit5-base",
+      "revision": "2209a38d735ede63e88f5aa52bcdc11a05a37b85",
+      "use_fast": true,
+      "pooling": "first_token",
+      "batch_size": 32,
+      "prefix": "classification: ",
+      "t5_encoder": true
+    },
+    "bamibert": {
+      "hf": "Qualcomm-AI-Research/BamiBERT",
+      "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+      "use_fast": true,
+      "pooling": "pooler",
+      "batch_size": 32,
+      "segment": false
+    },
+    "mmbert": {
+      "hf": "jhu-clsp/mmBERT-base",
+      "revision": "c5955035435e2bf121cde7f3c8863ef52ff35d82",
+      "use_fast": true,
+      "pooling": "first_token",
+      "batch_size": 32,
+      "segment": false,
+      "dropout_keys": [
+        "embedding_dropout",
+        "mlp_dropout",
+        "attention_dropout"
+      ]
+    }
+  },
+  "visolex": {
+    "hf": "visolex/visobert-normalizer-mix100",
+    "revision": "86731c2aa82948bd3bcbb682759d62c9c2475886"
+  },
+  "labels": [
+    "amusement",
+    "excitement",
+    "joy",
+    "love",
+    "desire",
+    "optimism",
+    "caring",
+    "pride",
+    "admiration",
+    "gratitude",
+    "relief",
+    "approval",
+    "realization",
+    "surprise",
+    "curiosity",
+    "confusion",
+    "fear",
+    "nervousness",
+    "remorse",
+    "embarrassment",
+    "disappointment",
+    "sadness",
+    "grief",
+    "disgust",
+    "anger",
+    "annoyance",
+    "disapproval",
+    "neutral"
+  ],
+  "cv_folds": 5
+}

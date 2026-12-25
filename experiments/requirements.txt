@@ -1,0 +1,12 @@
+# Installed on top of the Kaggle GPU image (torch, numpy, pandas, scikit-learn and sentencepiece come from the
+# image; their versions are recorded in every run.json). Pinned so every run tokenizes and segments the same way.
+# sentencepiece is not pinned: an old pin has no wheel for new Pythons and pip then tries to compile it.
+transformers==4.57.1
+pyvi==0.1.1
+emoji==2.14.1
+
+numpy
+pandas
+scikit-learn
+sentencepiece
+torch
